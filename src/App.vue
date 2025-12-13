@@ -6,11 +6,10 @@
 import { ref } from "vue";
 
 // 导入 Markdown 转换工具
-import { markdownToHtmlFull } from "./utils/markdown";
+import { renderedHtml } from "./utils/markdown";
 
 // 示例用法
-const markdown =
-  `# Markdown 完整语法示例
+const markdown = ref(`# Markdown 完整语法示例
 
 ## 1. 标题 (Headers)
 # 一级标题 H1
@@ -274,9 +273,9 @@ console.log("隐藏的代码块");
 
 ---
 
-**恭喜！** 这个示例包含了Markdown的绝大多数语法特性。你可以根据需要调整和扩展这个模板。`;
+**恭喜！** 这个示例包含了Markdown的绝大多数语法特性。你可以根据需要调整和扩展这个模板。`);
 
-const html = ref(markdownToHtmlFull(markdown));
+const html = ref(renderedHtml(markdown.value));
 console.log(html);
 </script>
 
